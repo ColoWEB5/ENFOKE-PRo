@@ -1,0 +1,86 @@
+ENFOKE-PRo 1.1.0 para Windows de 64 bits
+Colo Dezurko · Basado en RapidRAW 1.7.5 · GNU AGPL-3.0
+
+INSTALACIÓN
+
+1. Cerrá el editor y guardá el trabajo que tengas abierto.
+2. Hacé doble clic en ENFOKE-PRo_1.1.0_x64-setup.exe y seguí el asistente.
+3. Abrí Inicio y buscá ENFOKE-PRo. No hace falta usar la consola ni extraer los archivos de código.
+4. Si querés quitar el programa, entrá en Configuración de Windows → Aplicaciones → ENFOKE-PRo → Desinstalar.
+
+Esta versión comparte el identificador de la 1.0.0. Si ya está instalada, el asistente puede actualizarla en el mismo lugar. Guardá una copia de tus archivos auxiliares .rrdata antes de probar versiones nuevas. El instalador no tiene firma digital comercial. Si Windows muestra una advertencia, verificá la procedencia y el hash antes de decidir. No desactives la protección de Windows.
+
+PRUEBAS Y USO
+
+A. Exportar en lote
+Abrí una carpeta de prueba con cinco fotos. Pulsá «Seleccionar todo» abajo. Comprobá que Exportar muestre 5. Pulsá E o Exportar, elegí HD WebP, revisá la calidad y elegí una carpeta vacía para las copias. El resultado esperado son cinco archivos .webp. Usá «Deseleccionar todo» para vaciar la selección múltiple.
+Se incluyen fotos disponibles en la lista actual. Quitá los filtros si faltan fotos. Revisá el contador antes de exportar. El tamaño estimado puede cambiar según la imagen.
+
+B. Usar una LUT
+En el panel de ajustes, arriba de Auto Ajuste y Básicos, desplegá la lista de LUT. Seleccioná una y mové Intensidad entre 0 y 100 %. La casilla permite comparar el efecto. «Importar LUT» acepta archivos .cube y .3dl. Para copiar el estilo a otras fotos, seleccionalas y pulsá «Aplicar a todas las imágenes seleccionadas». El contador del botón indica las otras fotos que van a recibir la LUT. Se sustituye su LUT previa. Probalo en copias primero.
+
+C. Probar los estilos incluidos
+La lista se carga sin descargar nada. Buscá Atardecer, Bosque, Noche azul, Pelicula calida, Plata suave y Turquesa y naranja. Empezá con 25 % en retratos. Las seis tablas son originales de esta versión y tienen una cuadrícula de 17 por 17 por 17.
+
+D. Auto Cine
+Abrí una foto y pulsá Auto Cine al lado de Auto Ajuste. Ajusta contraste y altas luces según el análisis local. Añade nitidez y un tinte suave turquesa en sombras y naranja en luces. Reemplaza los valores de esos controles en la foto activa, conservando la LUT. Pulsá Ctrl+Z para deshacer el cambio. No necesita descargar un modelo.
+
+E. Buscar actualizaciones
+Abrí el engranaje → General → bajá hasta Acerca de ENFOKE-PRo. Pulsá «Buscar actualizaciones». Sin repositorio verás la versión instalada y un aviso. La portada de GitHub no sirve para comprobar las publicaciones del programa.
+Cuando exista un repositorio público propio, pegá su dirección completa de GitHub, terminada en /releases, y pulsá el botón. Usá solo una página de confianza. El programa guarda la dirección, consulta la publicación estable más reciente y permite abrir GitHub Releases. Las versiones deben llevar etiquetas como v1.1.0. Si querés consultar al iniciar, activá el interruptor. La descarga e instalación son manuales. Para quitar el enlace, borrá el campo y pulsá de nuevo el botón.
+
+F. Ver datos de la aplicación
+En esa misma sección comprobá que aparecen ENFOKE-PRo 1.1.0, RapidRAW 1.7.5, Colo Dezurko y la licencia AGPL-3.0. El número de RapidRAW corresponde a la base.
+
+G. Rendimiento automático
+Guardá tu trabajo. Abrí el engranaje → Procesamiento → Rendimiento automático → Guardar y reiniciar. Abrí una foto, volvé a Procesamiento y revisá el indicador. El programa intenta DirectX 12, Vulkan y OpenGL en Windows, respetando los fallos ya registrados y las opciones externas. Prepara una vista previa de 1920 px y prioriza la respuesta durante el arrastre. La exportación mantiene los ajustes que elijas en Exportar.
+El indicador se basa en el adaptador de procesamiento detectado. Si aparece «Sin confirmar», abrí una foto y volvé a entrar. La fluidez depende del controlador, la tarjeta y la foto. Podés volver a elegir el motor y la calidad manualmente.
+
+CÓDIGO Y COMPILACIÓN OPCIONAL
+
+No hace falta hacer estos pasos para instalar. Las rutas son relativas a la carpeta ENFOKE-PRo-1.1.0 del código fuente. El archivo CAMBIOS-1.1.0.patch contiene las modificaciones respecto de 1.0.0. Ya están aplicadas en el código entregado.
+
+A   src/components/panel/BottomBar.tsx
+    src/components/views/LibraryView.tsx
+    src/hooks/useKeyboardShortcuts.ts
+B   src/components/panel/right/ControlsPanel.tsx
+    src/components/adjustments/Effects.tsx
+    src/components/adjustments/LUTControl.tsx
+    src/hooks/useApplySelection.ts
+    src-tauri/src/library/sidecars.rs
+C   src-tauri/resources/luts_ejemplo/
+    src-tauri/src/adjustments/lut_processing.rs
+D   src/hooks/useEditorActions.ts
+    src/components/panel/right/ControlsPanel.tsx
+E   src/components/panel/MainLibrary.tsx
+    src/components/panel/SettingsPanel.tsx
+    src/utils/releases.ts
+    src/types/settings.ts
+    src-tauri/src/app/settings.rs
+F   src/components/panel/SettingsPanel.tsx
+    src/i18n/locales/es.json y demás idiomas
+    src-tauri/tauri.conf.json
+    src-tauri/resources/ENFOKE-PRo.txt
+G   src/components/panel/SettingsPanel.tsx
+    src-tauri/src/render/gpu/context.rs
+    src-tauri/src/render/gpu/fallback.rs
+
+Comandos de PowerShell en la raíz del código con los requisitos de Windows del README ya instalados
+
+$env:Path="$env:USERPROFILE\.cargo\bin;$env:Path"
+$env:CARGO_PROFILE_RELEASE_LTO="off"
+$env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS="16"
+$env:CARGO_BUILD_JOBS="3"
+npm.cmd ci
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run i18n:check
+npm.cmd run tauri build -- --bundles nsis
+
+Para verificar A se usó npm.cmd run tauri build -- --no-bundle
+Para B y D se usó npm.cmd run build
+Para G se usó el comando NSIS anterior y se separó el directorio de compilación mediante CARGO_TARGET_DIR. Si no definís esa variable, el instalador queda en src-tauri\target\release\bundle\nsis.
+
+DISTRIBUCIÓN
+
+Conservá LICENSE, los créditos, las fechas de modificación y los avisos de las dependencias. Al compartir el instalador, ofrecé también el archivo de fuentes correspondiente a esa misma versión, con sus instrucciones de compilación. Conservá los archivos de distribución de la versión 1.0.0 separados. Su certificado personal y su hash corresponden únicamente a la 1.0.0.

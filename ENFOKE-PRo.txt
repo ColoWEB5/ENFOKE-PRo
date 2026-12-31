@@ -1,0 +1,6 @@
+ENFOKE-PRo 1.1.0 — Colo Dezurko
+Adaptación de RapidRAW 1.7.5 de Timon Käch y colaboradores.
+Cambios del 29 de diciembre de 2026 en marca, idioma, apertura, edición en lote, exportación e instalador para Windows.
+Versión 1.1.0 del 30 de diciembre de 2026. Selección de fotos, LUT, Auto Cine, información de versiones y rendimiento.
+Licencia GNU AGPL-3.0. Véase licenses/ENFOKE-PRo-AGPL.txt.
+Proyecto de origen https://github.com/CyberTimon/RapidRAW
